@@ -1,7 +1,7 @@
 import requests
 
 # 접속할 스트림릿 앱 주소 (배포 후 부여받은 주소로 수정 필수!)
-TARGET_URL = "https://stock.streamlit.app"
+TARGET_URL = "https://stock-finance.streamlit.app"
 
 # 웹 브라우저처럼 위장하는 헤더
 HEADERS = {
