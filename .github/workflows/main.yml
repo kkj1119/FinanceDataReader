@@ -1,27 +1,27 @@
-name: Keep Streamlit Awake # 자동화 작업의 전체 이름
+name: Keep Streamlit Awake # 이 작업의 이름표입니다.
 
 on:
   schedule:
-    - cron: '*/30 * * * *' # 매 30분마다 이 지시서를 실행합니다.
-  workflow_dispatch: # 사용자가 수동으로 버튼을 눌러 실행할 수도 있게 합니다.
+    - cron: '*/30 * * * *' # 매 30분마다 알람을 울리게 설정합니다.
+  workflow_dispatch: # 내가 직접 ▷ 재생 버튼을 누를 수 있게 해주는 기능입니다.
 
 jobs:
   run-script:
-    runs-on: ubuntu-latest # 가상의 리눅스 컴퓨터를 한 대 대여합니다.
+    runs-on: ubuntu-latest # 로봇이 일할 최신 리눅스 컴퓨터를 빌립니다.
 
     steps:
       - name: 저장소 코드 체크아웃
-        uses: actions/checkout@v3 # 현재 저장소에 있는 파일들을 가상 컴퓨터로 가져옵니다.
+        uses: actions/checkout@v4 # 💡 [수정됨] v3에서 최신 버전인 v4로 도구를 업그레이드했습니다.
 
       - name: 파이썬 프로그램 설정
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5 # 💡 [수정됨] v4에서 최신 버전인 v5로 도구를 업그레이드했습니다.
         with:
-          python-version: '3.9' # 파이썬 3.9 버전을 빌려온 컴퓨터에 설치합니다.
+          python-version: '3.10' # 💡 [수정됨] 3.9도 좋지만 조금 더 안정적이고 최신인 3.10 버전을 사용합니다.
 
       - name: 필요한 패키지 설치
         run: |
           python -m pip install --upgrade pip
-          pip install requests # 웹 신호를 보낼 때 필요한 requests 도구를 설치합니다.
+          pip install requests # 웹 브라우저 역할을 해줄 도구를 설치합니다.
 
       - name: 깨우기 스크립트 실행
-        run: python keep_awake.py # 준비된 컴퓨터에서 keep_awake.py를 실행합니다.
+        run: python keep_awake.py # 마침내 내 앱의 문을 똑똑! 두드리는 코드를 실행합니다.
